@@ -1,8 +1,21 @@
 # Profile visual refresh
 
-## Images
+## December 2026 refresh
 
-- `img/mallorca-banner.jpg` (current header, October 10, 2026): original artwork generated with fal `nano-banana-pro/edit`, using the western banner as a style reference so the two read as one series. The full prompt is in [mallorca-banner-prompt.txt](mallorca-banner-prompt.txt).
+- `img/edlin-banner-2026-12.jpg`: 1600 × 480 hero banner rendered from HTML/CSS with the December 4, 2026 OpenTakeoff motion-star SVG (`img/brand/opentakeoff-star-cyan.svg`) and a dark-blended 3D HVAC takeoff from the public Mt. Orab Medical Office Building bid set.
+- `img/brand/opentakeoff-lockup-cyan.svg`, `img/brand/opentakeoff-lockup-black.svg`, `img/brand/opentakeoff-star-cyan.svg`: official December 4, 2026 OpenTakeoff vector logos from the Desktop brand pack, switched automatically via `<picture>` for GitHub dark/light themes.
+- `img/app/*`: screenshots of the current OpenTakeoff desktop app from the public Mt. Orab Medical Office Building bid set (`Kentucky-ai/opentakeoff` `docs/img/workflow/`). Proposal screenshot uses placeholder demo prices marked `INTERNAL DRAFT`.
+- `img/models/walls.webp`, `doors.webp`, `windows.webp`: model review panels inside OpenTakeoff on the public Baker County EOC bid set (`Kentucky-ai/opentakeoff` `docs/img/app/`).
+- `img/models/hvac-4system.jpg`, `hvac-shx-ocr.jpg`: zoomed, titleblock-free blind-eval vector outputs from the commercial HVAC model (curated for public sharing; zero client identifying metadata).
+
+Review screenshots rendered through GitHub's Markdown API in desktop light, desktop dark, and 390px mobile layouts:
+- `docs/review/2026-12-desktop-light.png`
+- `docs/review/2026-12-desktop-dark.png`
+- `docs/review/2026-12-mobile.png`
+
+## Earlier images
+
+- `img/mallorca-banner.jpg` (October 10, 2026): original artwork generated with fal `nano-banana-pro/edit`, using the western banner as a style reference so the two read as one series. The full prompt is in [mallorca-banner-prompt.txt](mallorca-banner-prompt.txt).
 - `img/western-banner.png` (previous header): original artwork generated with the built-in imagegen tool. The full prompt is in [western-banner-prompt.txt](western-banner-prompt.txt).
 - `img/opentakeoff-poster.png`: existing poster, unchanged.
 - `img/opentakeoff-workspace.png`: fresh 1600 × 1000 browser screenshot of https://opentakeoff.kentucky-ai.com, captured September 16, 2026 UTC with a clean browser context and the bundled public sample plan. No customer workspace was loaded. Reproduce: use a fresh desktop browser, load the sample plan, and leave the Premium workspace in its default graphite appearance with dark system color scheme.

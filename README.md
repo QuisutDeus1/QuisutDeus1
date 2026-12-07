@@ -1,103 +1,131 @@
-
 <p align="center">
-<img src="img/edlin-banner.jpg" width="100%" alt="Michael Edlin. Computer vision and AI agents for construction drawings. A 3D view of floor areas taken off a public bid set, laid over architectural linework."/>
+<img src="img/edlin-banner-2026-12.jpg" width="100%" alt="Michael Edlin — Computer vision and AI agents for construction drawings. Multi-trade 3D takeoff over dark architectural linework with the OpenTakeoff mark."/>
 </p>
 
 <div align="center">
 
-**Head of Estimating & Preconstruction · Founder, [Kentucky AI](https://kentucky-ai.com) · Creator of [OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff)**
+**Founder, [Kentucky AI](https://kentucky-ai.com) · Creator of [OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff) · Head of Estimating & Preconstruction**
 
-[Résumé + work](https://michael.kentucky-ai.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/michael-edlin-695127412/) &nbsp;·&nbsp; [Hugging Face](https://huggingface.co/Kentucky-ai) &nbsp;·&nbsp; [Try Premium, no sign-up](https://sandbox.kentucky-ai.com) &nbsp;·&nbsp; michael@kentucky-ai.com
+[OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff) &nbsp;·&nbsp; [Download App](https://kentucky-ai.com/download/) &nbsp;·&nbsp; [Marketplace](https://app.kentucky-ai.com) &nbsp;·&nbsp; [Hugging Face](https://huggingface.co/Kentucky-ai) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/michael-edlin-695127412/) &nbsp;·&nbsp; michael@kentucky-ai.com
 
-<img src="https://img.shields.io/github/stars/Kentucky-ai/opentakeoff?style=flat-square&color=2b8a93&labelColor=222&label=OpenTakeoff%20stars" alt="stars"/>
-<img src="https://img.shields.io/github/forks/Kentucky-ai/opentakeoff?style=flat-square&color=2b8a93&labelColor=222" alt="forks"/>
-<img src="https://img.shields.io/npm/dm/opentakeoff-mcp?style=flat-square&color=2b8a93&labelColor=222&label=mcp%20downloads" alt="npm downloads"/>
-<img src="https://img.shields.io/github/license/Kentucky-ai/opentakeoff?style=flat-square&color=2b8a93&labelColor=222" alt="license"/>
+<p>
+<a href="https://github.com/Kentucky-ai/opentakeoff/stargazers"><img src="https://img.shields.io/github/stars/Kentucky-ai/opentakeoff?style=flat-square&color=2b8a93&labelColor=181c20&label=OpenTakeoff%20stars" alt="OpenTakeoff stars"/></a>
+<a href="https://github.com/Kentucky-ai/opentakeoff/releases/latest"><img src="https://img.shields.io/github/v/release/Kentucky-ai/opentakeoff?filter=v*&style=flat-square&color=2b8a93&labelColor=181c20&label=release" alt="Latest release"/></a>
+<a href="https://www.npmjs.com/package/opentakeoff-mcp"><img src="https://img.shields.io/npm/dm/opentakeoff-mcp?style=flat-square&color=2b8a93&labelColor=181c20&label=mcp%20downloads" alt="npm downloads"/></a>
+<a href="https://github.com/Kentucky-ai/opentakeoff/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-2b8a93?style=flat-square&labelColor=181c20" alt="AGPL-3.0 license"/></a>
+</p>
 
 </div>
 
-I've spent 13+ years in construction: installing floors, running my own flooring company, then leading a commercial estimating department that bids into 13 states. Now I also train the vision models, build the agent tools, and ship the software, then use it on live bids.
-
-**Open to** applied AI, computer vision, solutions and forward-deployed engineering, and AI product roles. Relocation and travel are fine.
+13+ years in commercial construction — from installing floors to leading a commercial estimating department bidding across 13 states. Today I build drawing-intelligence models, agent tooling, and open-source desktop takeoff software, and put them to work on live bids.
 
 ---
 
-## Computer vision on construction drawings
+<p align="center">
+<a href="https://github.com/Kentucky-ai/opentakeoff">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/brand/opentakeoff-lockup-cyan.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="img/brand/opentakeoff-lockup-black.svg"/>
+    <img src="img/brand/opentakeoff-lockup-black.svg" width="300" alt="OpenTakeoff"/>
+  </picture>
+</a>
+</p>
 
-Plans are hard for vision models: thin linework, hatches that look like walls, huge sheets, and text everywhere. A wrong edge also costs real money on a bid. So I build for measured geometry instead of a nice-looking mask.
+Free, open-source (**AGPL-3.0**) desktop construction takeoff, estimating, and bidding for **macOS, Windows, and Linux**. Runs locally on your machine — PDF takeoff, assemblies, alternates, bid board, addenda/RFIs, 3D inspection, and proposals in one workspace.
 
-| Model | What it does | How it's built | Where it stands |
-|---|---|---|---|
-| **[Floor area, seg6](https://huggingface.co/Kentucky-ai/floor-model-seg6)** | Sheet in, closed room polygons out | DeepLabV3 / ResNet-50 for floor, wall and closure classes, then vector assembly from the PDF linework: wall-line fitting, a doorway model, a jamb-to-jamb door-seal model | **96.3% of floor area found**, 5.4% false, 2.9% outside the building on 127 dev sheets. Sealed test still pending |
-| **Floor area, live** | The model running in OpenTakeoff today | Same pipeline, earlier weights, plus an AI pass that checks and corrects rooms | **Median 95.9%** of estimators' hand takeoffs on 27 floor plans from 21 real bids, no human edits. 17 of 27 at 95%+, 3 failures |
-| **[Walls](https://huggingface.co/Kentucky-ai/september-floor-model)** | Wall faces and runs for framing and drywall takeoff | SegFormer B2 context model plus scored vector segments | In progress, not at its bar yet |
-| **Doors** | Find and type every door on a sheet | RF-DETR trained on CAD door layers and my own graded sheets, fused with vector swing-arc logic | In progress. Swing doors are strong; sliding, coiling and other rare types are the open problem |
+- **Human + agent on the same sheet:** Built-in AI Assistant and native MCP server ([`opentakeoff-mcp`](https://www.npmjs.com/package/opentakeoff-mcp)). Every number traces to measured geometry on the sheet, and agent finds land in pencil until kept.
+- **Composable model marketplace:** Plugs into the **[Kentucky AI Marketplace](https://app.kentucky-ai.com)** to add pay-per-use drawing models, plan-set indexing, and trade extensions on demand.
 
-**How I run the work**
+<a href="https://github.com/Kentucky-ai/opentakeoff"><img src="img/app/electrical-assistant.webp" width="100%" alt="OpenTakeoff desktop app running the in-app Assistant on a public bid set (Mt. Orab Medical Office Building, E1.1), placing 241 electrical suggestions in pencil and citing withheld items."/></a>
 
-- **Labels from real drawings:** human-traced rooms, plus truth mined from CAD layers (875 layered pages for floor area).
-- **Honest scoring:** whole jobs held out, a sealed test set read only for go/no-go calls, and rulers set before the run. Failed experiments get written down too.
-- **Infrastructure:** PyTorch, multi-GPU training on Lambda, MLflow, DVC, Label Studio, Hugging Face.
-- **Language models:** [LoRA fine-tune of Gemma 4](https://huggingface.co/Kentucky-ai/div9-flooring-estimator-gemma4-31b) for Division 9 estimating on Apple Silicon. Compared DeepSeek, Qwen, Kimi and GLM against Claude across 112 logged takeoff runs, and published an [eight-model takeoff comparison](https://github.com/orgs/Kentucky-ai/discussions/507).
-
----
-
-## OpenTakeoff Premium
-
-The hosted workspace: takeoff, estimate and bid for any trade, with an assistant that works on the same sheet as the estimator. Everything below is the current build on a public 65-sheet bid set, and [you can open it yourself](https://sandbox.kentucky-ai.com) with no sign-up.
-
-<a href="https://sandbox.kentucky-ai.com"><img src="img/premium/canvas-assistant.jpg" width="100%" alt="OpenTakeoff Premium canvas on sheet A101 with hatched floor conditions on the left and the assistant citing the door schedule and room finish schedule on the right."/></a>
-
-<p align="center"><sub>The assistant measures, cites the schedule row behind each call, and leaves its work in pencil until a person accepts it.</sub></p>
-
-<a href="https://sandbox.kentucky-ai.com"><img src="img/premium/3d-orbit.jpg" width="100%" alt="3D view of the takeoff: floor conditions in color laid over the plan linework, with layer and condition controls."/></a>
-
-<p align="center"><sub>Every measured surface in 3D, sitting on the sheet it came from.</sub></p>
+<p align="center"><sub>OpenTakeoff desktop app · in-app Assistant taking off electrical on a public bid set (Mt. Orab Medical Office Building, E1.1). Suggestions wait in pencil until kept.</sub></p>
 
 <table>
 <tr>
-<td width="50%"><img src="img/premium/decisions.jpg" alt="Decisions tab with a question about rubber flooring adhesive, evidence crops from the finish legend, and a carried recommended answer."/></td>
-<td width="50%"><img src="img/premium/estimate.jpg" alt="Estimate tab showing a pricing worksheet with direct cost, labor cost and bid total."/></td>
+<td width="50%"><img src="img/app/hvac-3d.webp" alt="3D view of an HVAC takeoff in OpenTakeoff: supply, return, and exhaust duct runs, diffusers, and equipment over H1.1."/></td>
+<td width="50%"><img src="img/app/framing-3d.webp" alt="3D view of a framing takeoff in OpenTakeoff: metal stud walls stood up over A1.2."/></td>
 </tr>
 <tr>
-<td><sub><b>Decisions.</b> Where the documents leave a call open, you get options with the evidence zoomed in. The estimate carries the recommended answer until a person picks.</sub></td>
-<td><sub><b>Estimate.</b> Quantities flow into priced lines, the proposal and the buy list. Demo prices, not a real bid.</sub></td>
+<td><sub><b>3D HVAC.</b> Duct runs, air devices, and equipment stood up over the mechanical plan.</sub></td>
+<td><sub><b>3D Framing.</b> Measured stud-wall runs extruded over the architectural sheet.</sub></td>
 </tr>
 <tr>
-<td><img src="img/premium/wall-stacks.gif" alt="Wall elevation tool unwrapping a tub surround into faces and finish bands."/></td>
-<td><img src="img/premium/tile-layout.gif" alt="Tile layout tool laying tile from the scheduled size, joint and pattern."/></td>
+<td><img src="img/app/flooring-3d.webp" alt="3D view of a flooring takeoff in OpenTakeoff: finish areas color-coded by tag over A9.1."/></td>
+<td><img src="img/app/proposal.webp" alt="OpenTakeoff proposal composer with internal draft preview, pre-send checks, and Assistant review notes."/></td>
 </tr>
 <tr>
-<td><sub><b>Wall stacks.</b> Walls unwrap into faces, openings and finish bands.</sub></td>
-<td><sub><b>Tile layout.</b> Each tile laid from the scheduled size, joint and pattern, so the order comes from the layout.</sub></td>
+<td><sub><b>3D Flooring.</b> Finish conditions by tag with base, transitions, and room boundaries.</sub></td>
+<td><sub><b>Estimate &amp; Proposal.</b> Measured quantities flow into priced lines, pre-send checks, and proposals (placeholder prices).</sub></td>
 </tr>
 </table>
+
+<p align="center">
+<a href="https://kentucky-ai.com/download/"><b>Download desktop app →</b></a> &nbsp;·&nbsp; <a href="https://github.com/Kentucky-ai/opentakeoff"><b>Source on GitHub →</b></a> &nbsp;·&nbsp; <a href="https://app.kentucky-ai.com"><b>Kentucky AI Marketplace →</b></a>
+</p>
+
+---
+
+## Drawing-intelligence models
+
+Construction drawings break generic vision pipelines: dense vector linework, overlapping hatches, stroked CAD fonts, oversized sheets, and zero tolerance for hallucinated quantities. Rather than outputting rough masks or ungrounded guesses, our models combine native PDF geometry with visual context to produce measured, reviewable takeoff elements tied back to the set's own schedules and legends.
+
+| Model | Scope | Output & verification |
+|---|---|---|
+| **Commercial HVAC** | Supply, return, exhaust & outside-air ducts, equipment, air devices | Strict system separation, size callout recovery (including zero-text stroked SHX CAD & scans), and explicit `UNLABELED` flags on unsized runs. Blind audit across 42 unseen commercial projects: **94.7% median F1 / 95.8% median precision**. |
+| **Walls & Partitions** | Interior, exterior & existing wall runs, columns, building envelope | Typed from the sheet's wall-type legend; centreline or dual-face LF with per-run confidence and a review queue for ambiguous segments. |
+| **Doors & Openings** | Swings, openings, frames, leaves & cased openings by subtype | Matched row-by-row to the door schedule and color-coded by hardware set. |
+| **Windows & Storefront** | Punched windows, storefront runs & borrowed lites | Vector-aligned glazing lengths matched to the window schedule (mark, size, operation). |
+| **Floors & Rooms** | Closed room polygons for finish area (SF) & perimeter (LF) | Vector-aligned room boundaries separated at doors and openings. **Median 95.9%** of estimators' hand takeoffs on 27 live commercial plans (no human edits). |
+| **[Open Weights (HF)](https://huggingface.co/Kentucky-ai)** | Domain fine-tunes & earlier research releases | Division 9 estimating adapters (`div9-flooring-estimator-gemma4-31b`) and public floor/door model checkpoints. |
+
+<table>
+<tr>
+<td width="50%"><img src="img/models/hvac-4system.jpg" alt="Commercial HVAC model blind-eval vector output showing separated supply, return, exhaust, and outside-air ducts, equipment, and recovered size callouts."/></td>
+<td width="50%"><img src="img/models/walls.webp" alt="Walls and Partitions model inside OpenTakeoff on public Baker County EOC sheet A101, typing walls from the wall-type legend with confidence scores."/></td>
+</tr>
+<tr>
+<td><sub><b>Commercial HVAC.</b> Blind-eval vector output: 4-system duct separation (SA / RA / EA / OA), equipment, and size callouts.</sub></td>
+<td><sub><b>Walls &amp; Partitions.</b> Wall runs typed against the legend with centreline/face quantities and review flags (public sheet).</sub></td>
+</tr>
+<tr>
+<td><img src="img/models/doors.webp" alt="Doors and Openings model inside OpenTakeoff on public Baker County EOC sheet A101, coloring swings by hardware set and matching each row to the door schedule."/></td>
+<td><img src="img/models/windows.webp" alt="Windows and Storefront model inside OpenTakeoff on public Baker County EOC sheet A101, boxing window marks and matching the window schedule."/></td>
+</tr>
+<tr>
+<td><sub><b>Doors &amp; Openings.</b> Every swing colored by hardware set and reconciled row-by-row against the door schedule.</sub></td>
+<td><sub><b>Windows &amp; Storefront.</b> Glazing marks boxed on plan and tied directly to the window schedule.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>See zero-text SHX CAD HVAC blind-eval output (0 selectable PDF words)</summary>
+<br/>
+<p><img src="img/models/hvac-shx-ocr.jpg" width="100%" alt="Commercial HVAC model blind-eval vector output on a stroked SHX CAD mechanical sheet with zero embedded PDF text, recovering duct sizes, airflows, and equipment symbols."/></p>
+<p align="center"><sub>Blind-eval vector output on a zero-text SHX CAD sheet: 96.3% F1, 96.1% sizes recovered, zero hallucinated callouts.</sub></p>
+</details>
 
 ---
 
 ## Also building
 
-- **[OpenTakeoff](https://github.com/Kentucky-ai/opentakeoff):** the open-source core (AGPL-3.0). PDF takeoff in the browser, plus a takeoff engine agents drive natively over MCP: [`opentakeoff-mcp`](https://www.npmjs.com/package/opentakeoff-mcp). People and agents share the same geometry and math, and every number traces back to the sheet.
-- **[OpenTakeoff Academy](https://github.com/Kentucky-ai/opentakeoff-academy):** open benchmark and certification arena for construction-takeoff agents.
-- **Spline:** the closed-source estimating platform OpenTakeoff grew out of, in daily use on live bids.
+- **[Kentucky AI Marketplace](https://app.kentucky-ai.com)** — composable, pay-per-use drawing models, plan-set indexing, and construction extensions built by Kentucky AI and partners.
+- **[The Union / OpenTakeoff Academy](https://github.com/Kentucky-ai/opentakeoff-academy)** — real-plan evaluation and open certification arena for construction-takeoff agents ([union.kentucky-ai.com](https://union.kentucky-ai.com)).
+- **[Benchmarks & Open Research](https://github.com/orgs/Kentucky-ai/discussions/507)** — multi-model agent takeoff evaluations on real drawings, plus open weights and adapters on [Hugging Face](https://huggingface.co/Kentucky-ai).
 
-## The operator side
+## Operating principle
 
-- Tripled annual awarded work from $2.5M to $7.5M with no added headcount, before any AI.
-- Then took weekly bid output per person from about $0.55–1M to $2.5–3.5M with software I built and deployed. That's bid value produced, not awarded revenue.
-- Trained the users, wrote the procedures, and governed adoption and model spend. Self-reported, and happy to walk through it.
+Rent the frontier model; own everything underneath it — the plans, the geometry, the estimator's judgment, and the estimated-vs-installed scoreboard. Open source where it builds the field; proprietary where it's the edge.
 
 ## Stack
 
-**ML:** PyTorch · DeepLabV3 · SegFormer · SAM 2 · RF-DETR · LoRA / QLoRA · MLX · MLflow · DVC · Label Studio<br/>
-**Software:** Python · FastAPI · TypeScript / React · PostgreSQL · Docker · MCP · architectural PDF parsing<br/>
-**Construction:** Division 9 estimating · Autodesk Takeoff · BuildingConnected · Procore · STACK · Bluebeam · NWFA certified installer
+`PyTorch` · `Python` · `TypeScript / React` · `Rust` · `PostgreSQL` · `Docker` · `MCP` · `CAD & PDF geometry` · `Commercial preconstruction`
 
 ## Off the clock
 
-Finished a research paper on AI takeoff with Alejandro Amador. Reading *Blood Meridian* and westerns. Playing futsal, riding motorcycles.
+Co-authored a research paper on AI takeoff with Alejandro Amador. Reading Cormac McCarthy and westerns. Futsal and motorcycles.
+
+---
 
 <div align="center">
-<br/>
-<a href="https://michael.kentucky-ai.com"><b>Résumé and work →</b></a> &nbsp;·&nbsp; <a href="mailto:michael@kentucky-ai.com"><b>michael@kentucky-ai.com</b></a>
+<a href="https://kentucky-ai.com">kentucky-ai.com</a> &nbsp;·&nbsp; <a href="https://github.com/Kentucky-ai/opentakeoff">OpenTakeoff</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Kentucky-ai">Hugging Face</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/michael-edlin-695127412/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:michael@kentucky-ai.com">michael@kentucky-ai.com</a>
 </div>
