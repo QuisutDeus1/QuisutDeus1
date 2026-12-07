@@ -4,14 +4,14 @@
 
 - `img/edlin-banner-2026-12.jpg`: 1600 × 480 hero banner rendered from HTML/CSS with the December 4, 2026 OpenTakeoff motion-star SVG (`img/brand/opentakeoff-star-cyan.svg`) and a dark-blended 3D HVAC takeoff from the public Mt. Orab Medical Office Building bid set.
 - `img/brand/opentakeoff-lockup-cyan.svg`, `img/brand/opentakeoff-lockup-black.svg`, `img/brand/opentakeoff-star-cyan.svg`: official December 4, 2026 OpenTakeoff vector logos from the Desktop brand pack, switched automatically via `<picture>` for GitHub dark/light themes.
-- `img/app/*`: screenshots of the current OpenTakeoff desktop app from the public Mt. Orab Medical Office Building bid set (`Kentucky-ai/opentakeoff` `docs/img/workflow/`). Proposal screenshot uses placeholder demo prices marked `INTERNAL DRAFT`.
-- `img/models/walls.webp`, `doors.webp`, `windows.webp`: model review panels inside OpenTakeoff on the public Baker County EOC bid set (`Kentucky-ai/opentakeoff` `docs/img/app/`).
-- `img/models/hvac-4system.jpg`, `hvac-shx-ocr.jpg`: zoomed, titleblock-free blind-eval vector outputs from the commercial HVAC model (curated for public sharing; zero client identifying metadata).
+- `img/app/opentakeoff-demo.gif`: 900 × 506, 12.5s (2.4 MB) looping clip cut from the December 6, 2026 OpenTakeoff desktop walkthrough (`08-3d-renders-commercial-and-lighting-clean.mp4`, public Elmwood Community Center bid set) showing 2D → 3D architectural and electrical takeoff.
+- `img/models/walls.webp`: Walls & Partitions model review panel inside OpenTakeoff on the public Baker County EOC bid set (`Kentucky-ai/opentakeoff` `docs/img/app/`).
+- `img/models/hvac-4system.jpg`: zoomed, titleblock-free blind-eval vector output from the commercial HVAC model (curated for public sharing; zero client identifying metadata).
 
-Review screenshots rendered through GitHub's Markdown API in desktop light, desktop dark, and 390px mobile layouts:
-- `docs/review/2026-12-desktop-light.png`
-- `docs/review/2026-12-desktop-dark.png`
-- `docs/review/2026-12-mobile.png`
+Review screenshots rendered through GitHub's Markdown API in desktop light, desktop dark, and mobile layouts:
+- `docs/review/2026-12-lite-desktop-light.png`
+- `docs/review/2026-12-lite-desktop-dark.png`
+- `docs/review/2026-12-lite-mobile.png`
 
 ## Earlier images
 
